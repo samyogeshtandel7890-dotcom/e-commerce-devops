@@ -39,7 +39,8 @@ def home():
 @app.route('/add_to_cart/<int:product_id>')
 def add_to_cart(product_id):
     cart = session.get('cart', {})
-    cart[product_id] = cart.get(product_id, 0) + 1
+    cart = {str(pid): int(qty) for pid, qty in cart.items()}
+    cart[str(product_id)] = cart.get(str(product_id), 0) + 1
     session['cart'] = cart
     return redirect(url_for('home'))
 
