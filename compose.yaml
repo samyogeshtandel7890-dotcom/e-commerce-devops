@@ -1,0 +1,48 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: ecommerce-frontend-compose
+    ports:
+      - "8080:80"
+    networks:
+      - ecommerce-network
+    depends_on:
+      - backend
+  backend:
+    build: ./backend
+    container_name: ecommerce-api-compose
+    ports:
+      - "5002:5000"
+    env_file:
+      - .env
+    environment:
+      DB_HOST: mysql
+    networks:
+      - ecommerce-network
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.0
+    container_name: ecommerce-mysql-compose
+    env_file:
+      - .env
+    volumes:
+      - ecommerce-db-data:/var/lib/mysql
+    networks:
+      - ecommerce-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  ecommerce-db-data:
+    external: true
+
+networks:
+  ecommerce-network:
+    external: true
