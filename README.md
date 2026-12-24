@@ -1,14 +1,15 @@
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/977eabba-cc98-4a04-abb3-43decb180733" /><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/332343fd-5938-4515-b2d5-6e8b9391bcbd" /># Mini E-commerce Application — Docker & AWS Deployment
+Mini E-commerce Application — Docker & AWS Deployment
 
-## Project Overview
+1. Project Overview
 
-This project demonstrates the containerization and deployment of a Flask-based Mini E-commerce application using Docker, Docker Compose, and AWS EC2.
+This project demonstrates the containerization and deployment of an existing Flask-based Mini E-commerce application using Docker, Docker Compose, and AWS EC2.
 
-The application uses a MySQL database for persistent storage, Flask for backend application logic, and Nginx as a reverse proxy.
+The application uses Flask for backend application logic, MySQL for persistent data storage, and Nginx as a reverse proxy.
 
-## Architecture
+The main objective was to take an existing application and perform the DevOps tasks required to containerize, configure, and deploy it on AWS.
 
-```text
+2. Architecture
+
                  Internet
                     |
                     |
@@ -25,30 +26,29 @@ The application uses a MySQL database for persistent storage, Flask for backend 
                MySQL:3306
                     |
              Persistent Volume
-```
 
-### Services
+Services
 
-| Service | Technology | Purpose |
-|---|---|---|
-| Frontend | Nginx | Reverse proxy and HTTP entry point |
-| Backend | Python / Flask | Application logic |
-| Database | MySQL 8.0 | Persistent application data |
+Service| Technology| Purpose
+Frontend| Nginx| Reverse proxy and HTTP entry point
+Backend| Python / Flask| Application logic
+Database| MySQL 8.0| Persistent application data
 
-All containers communicate through a dedicated Docker network.
+All three containers communicate through a dedicated Docker network.
 
-## Application Features
+3. Application Features
 
 - Product listing
 - Add products to cart
 - Shopping cart
 - Checkout
-- Admin page
+- Admin panel
 - Product management
+- Order history
 
-## Technologies Used
+4. Technologies Used
 
-- Linux / Ubuntu
+- Linux / Amazon Linux
 - Docker
 - Docker Compose
 - Python
@@ -58,70 +58,74 @@ All containers communicate through a dedicated Docker network.
 - AWS EC2
 - Git and GitHub
 
-## Docker Implementation
+5. Docker Implementation
 
-### Backend
+Backend
 
 - Created a Dockerfile for the Flask application.
-- Installed Python dependencies inside the image.
-- Configured Flask to listen on `0.0.0.0:5000`.
+- Installed Python dependencies inside the Docker image.
+- Configured Flask to listen on "0.0.0.0:5000".
 
-### Frontend
+Frontend
 
 - Configured Nginx as a reverse proxy.
-- Forwarded application requests to the Flask backend.
+- Forwarded incoming application requests to the Flask backend.
 
-### Database
+Database
 
-- Used the official MySQL 8.0 image.
-- Configured environment variables.
+- Used the official MySQL 8.0 Docker image.
+- Configured database environment variables.
 - Created a persistent Docker volume for database storage.
 - Configured a MySQL health check.
 
-### Docker Compose
+Docker Compose
 
-Docker Compose manages all three services.
+Docker Compose manages all three application services.
 
 Implemented:
+
 - Custom Docker network.
 - Persistent database volume.
 - Service dependencies.
 - MySQL health check.
-- Container restart policies (`unless-stopped`).
+- Container restart policies ("unless-stopped").
 
-## AWS EC2 Deployment
+6. AWS EC2 Deployment
 
-The application was deployed on an AWS EC2 instance.
+The containerized application was deployed on an AWS EC2 instance.
 
-**Deployment configuration:**
-- Region: `ap-south-1`
-- Instance type: `t3.small`
-- Operating system: Amazon Linux
-- Public HTTP access: Port `80`
+Deployment Configuration
 
-### Security Group
+Configuration| Value
+Cloud Provider| AWS
+Region| ap-south-1
+Instance Type| t3.small
+Operating System| Amazon Linux
+Application Port| 80
+Deployment Method| Docker Compose
 
-| Port | Purpose | Access |
-|---|---|---|
-| 22 | SSH | Restricted to administrator IP |
-| 80 | HTTP | Public |
-| 3306 | MySQL | Not publicly exposed |
-| 5000 | Flask | Not publicly exposed |
+Security Group Configuration
 
-## Deployment Commands
+Port| Purpose| Access
+22| SSH| Restricted to administrator IP
+80| HTTP| Public
+3306| MySQL| Not publicly exposed
+5000| Flask| Not publicly exposed
 
-### 1. Clone the repository
+Nginx handles incoming HTTP requests and forwards them to the backend container. MySQL remains accessible only within the Docker network.
 
-```bash
+7. Deployment Commands
+
+Step 1: Clone the Repository
+
 git clone -b devops/containerization https://github.com/samyogeshtandel7890-dotcom/e-commerce-devops.git
+
 cd e-commerce-devops
-```
 
-### 2. Configure environment variables
+Step 2: Configure Environment Variables
 
-Create a `.env` file using the required database and application variables:
+Create a ".env" file containing the required application and database configuration.
 
-```env
 DB_HOST=mysql
 DB_NAME=<database_name>
 DB_USER=<database_user>
@@ -132,135 +136,79 @@ MYSQL_DATABASE=<database_name>
 MYSQL_USER=<database_user>
 MYSQL_PASSWORD=<database_password>
 MYSQL_ROOT_PASSWORD=<root_password>
-```
 
-Do not commit `.env` to GitHub.
+Important: Never upload ".env" files or actual credentials to GitHub.
 
-### 3. Create Docker resources
+Step 3: Create Docker Network and Volume
 
-```bash
 docker network create ecommerce-network
+
 docker volume create ecommerce-db-data
-```
 
-### 4. Build and start services
+Step 4: Build and Start Containers
 
-```bash
 docker compose up -d --build
-```
 
-### 5. Verify containers
+Step 5: Verify Containers
 
-```bash
 docker compose ps
-```
 
-### 6. View logs
+Step 6: View Container Logs
 
-```bash
 docker compose logs
-```
 
-### 7. Stop services
+Step 7: Stop Containers
 
-```bash
 docker compose down
-```
 
-The database volume is external and is preserved when the containers are stopped or removed.
+The database volume is external and is preserved when containers are stopped or removed.
 
-## Verification
+8. Deployment Verification
 
-The deployment was verified by:
+The deployment was verified through the following checks:
 
-- Confirming all three containers were running.
-- Confirming the MySQL health check passed.
-- Testing the application through the EC2 public HTTP endpoint.
-- Testing product listing, cart, checkout, and admin functionality.
-- Verifying container restart policies.
+- Confirmed all three containers were running.
+- Confirmed the MySQL health check reported healthy.
+- Verified the application responded through the EC2 public HTTP endpoint.
+- Tested product listing and Add to Cart functionality.
+- Tested the cart and checkout workflow.
+- Tested the admin page and product creation.
+- Verified container restart policies.
+- Confirmed Nginx successfully forwarded requests to Flask.
 
-## Learning Outcomes
+9. Learning Outcomes
 
 Through this project, I gained practical experience in:
 
 - Containerizing an existing application.
-- Writing and configuring Dockerfiles.
+- Creating and configuring Dockerfiles.
 - Managing multi-container applications using Docker Compose.
 - Configuring container networking.
 - Managing persistent database storage.
 - Implementing health checks and restart policies.
 - Deploying containerized applications on AWS EC2.
 - Configuring AWS security groups and application access.
-- Troubleshooting deployment and application issues.
+- Troubleshooting container and application deployment issues.
 
-## Repository
+10. Application Screenshots
 
-GitHub: https://github.com/samyogeshtandel7890-dotcom/e-commerce-devops
+Screenshot 1
 
-Branch: `devops/containerization`
+<img width="100%" alt="Project screenshot 1" src="https://github.com/user-attachments/assets/2cc6d160-9838-4498-a5e8-3eac2a85e9e9" />Screenshot 2
 
----
+<img width="100%" alt="Project screenshot 2" src="https://github.com/user-attachments/assets/46245e60-bc22-4b43-9199-0ba52a634d4b" />Screenshot 3
 
-**Project:** Mini E-commerce — Docker, AWS and Real-World DevOps Deployment
-# Mini E-commerce Website
+<img width="100%" alt="Project screenshot 3" src="https://github.com/user-attachments/assets/19c2b243-c49e-4021-a1b5-02f05851dccf" />Screenshot 4
 
-A simple Mini E-commerce Website built using Python Flask and MySQL with HTML, CSS, and JavaScript frontend.
+<img width="100%" alt="Project screenshot 4" src="https://github.com/user-attachments/assets/c97277a2-c7ec-47e2-b378-8ce823536c29" />Screenshot 5
 
-## Features
-- Product listing with details
-- Add to cart functionality
-- Cart view and checkout process
-- Admin panel to add, edit, delete products
-- Simple order history tracking
+<img width="100%" alt="Project screenshot 5" src="https://github.com/user-attachments/assets/6640b1f8-3be3-45ff-8d79-db0c86ab68f2" />Screenshot 6
 
-## Tech Stack
-- Backend: Flask (Python)
-- Database: MySQL
-- Frontend: HTML, CSS, JavaScript
+<img width="100%" alt="Project screenshot 6" src="https://github.com/user-attachments/assets/7f3a9a23-7561-4707-a444-db3f328b93a3" />11. Repository
 
-## Setup Instructions
+GitHub Repository:
+https://github.com/samyogeshtandel7890-dotcom/e-commerce-devops
 
-1. Install Python packages:
+Branch: "devops/containerization"
 
-2. Setup MySQL database:
-- Run the `schema.sql` script to create `ecommerce` database and tables.
-
-3. Run the Flask app:
-python app.py
-
-4. Visit [http://localhost:5000](http://localhost:5000) in your browser.
-
-## Usage
-
-- Visit `/` to see products
-- Add products to cart and checkout
-- Admin page at `/admin` to manage products
-
-## Deployment Notes
-- Set environment variables for security:
-  - `SECRET_KEY` (Flask secret key)
-  - `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (MySQL config)
-- Never use debug mode in production.
-- Use a production server (e.g., Gunicorn/Waitress + Nginx/Apache).
-- Install dependencies from `requirements.txt` (see below).
-
-## Creating requirements.txt
-Run this command to generate requirements:
-```
-pip freeze > requirements.txt
-```
-## Application Screenshots
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2cc6d160-9838-4498-a5e8-3eac2a85e9e9" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/46245e60-bc22-4b43-9199-0ba52a634d4b" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/19c2b243-c49e-4021-a1b5-02f05851dccf" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c97277a2-c7ec-47e2-b378-8ce823536c29" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6640b1f8-3be3-45ff-8d79-db0c86ab68f2" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7f3a9a23-7561-4707-a444-db3f328b93a3" />
-
----
-
-Feel free to customize and extend this project!
-
-<!-- Dummy comment for commit target (2/6) -->
-
-
+Project: Mini E-commerce — Docker, AWS and Real-World DevOps Deployment
