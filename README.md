@@ -1,4 +1,4 @@
-# Mini E-commerce Application — Docker & AWS Deployment
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/977eabba-cc98-4a04-abb3-43decb180733" /><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/332343fd-5938-4515-b2d5-6e8b9391bcbd" /># Mini E-commerce Application — Docker & AWS Deployment
 
 ## Project Overview
 
@@ -249,6 +249,13 @@ Run this command to generate requirements:
 ```
 pip freeze > requirements.txt
 ```
+## Application Screenshots
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2cc6d160-9838-4498-a5e8-3eac2a85e9e9" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/46245e60-bc22-4b43-9199-0ba52a634d4b" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/19c2b243-c49e-4021-a1b5-02f05851dccf" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c97277a2-c7ec-47e2-b378-8ce823536c29" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6640b1f8-3be3-45ff-8d79-db0c86ab68f2" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7f3a9a23-7561-4707-a444-db3f328b93a3" />
 
 ---
 
