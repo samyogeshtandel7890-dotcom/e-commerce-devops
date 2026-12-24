@@ -1,5 +1,6 @@
 services:
   frontend:
+    restart: unless-stopped
     build: ./frontend
     container_name: ecommerce-frontend-compose
     ports:
@@ -9,7 +10,10 @@ services:
     depends_on:
       - backend
   backend:
-    build: ./backend
+    restart: unless-stopped
+    build:
+      context: . 
+      dockerfile: backend/Dockerfile
     container_name: ecommerce-api-compose
     ports:
       - "5002:5000"
@@ -24,6 +28,7 @@ services:
         condition: service_healthy
 
   mysql:
+    restart: unless-stopped
     image: mysql:8.0
     container_name: ecommerce-mysql-compose
     env_file:
